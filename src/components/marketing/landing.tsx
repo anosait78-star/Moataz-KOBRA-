@@ -319,10 +319,10 @@ export function Landing({ packages }: { packages: PackageDTO[] }) {
       <section id="testimonials" className="scroll-mt-20 py-20 md:py-28">
         <div className="container">
           <SectionHead eyebrow={L("آراء العملاء", "Testimonials")} title={L("الناس بتقول إيه", "What people say")} />
-          <div className="columns-1 gap-5 sm:columns-2 lg:columns-3">
+          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {TESTIMONIALS.map((tm, i) => (
-              <Reveal key={i} delay={(i % 3) * 0.06} className="mb-5 break-inside-avoid">
-                <figure className="rounded-3xl border border-border/60 bg-card p-6 shadow-soft">
+              <Reveal key={i} delay={(i % 3) * 0.06}>
+                <figure className="h-full rounded-3xl border border-border/60 bg-card p-6 shadow-soft">
                   <Quote className="h-6 w-6 text-primary/40" aria-hidden />
                   <blockquote className="mt-3 leading-relaxed">{tr(tm.quote)}</blockquote>
                   <figcaption className="mt-4 flex items-center gap-3">

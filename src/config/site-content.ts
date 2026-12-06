@@ -173,78 +173,22 @@ export const TESTIMONIALS: { name: L; quote: L }[] = [
   {
     name: { ar: "يوسف", en: "Youssef" },
     quote: {
-      ar: "أول مرة ألتزم لآخر الشهر، الكابتن بيتابع معايا أول بأول والأكل سهل ومش ممل.",
-      en: "First time I stick to a full month. The coach follows up constantly and the food is easy.",
-    },
-  },
-  {
-    name: { ar: "سارة", en: "Sara" },
-    quote: {
-      ar: "النظام اتعمل على ميزانيتي بالظبط، ونزلت وزن من غير ما أحس إني محرومة.",
-      en: "The plan fit my exact budget, and I lost weight without feeling deprived.",
+      ar: "أول مرة أكمّل شهر كامل من غير ما أفصل، الكابتن ورايا أول بأول والأكل سهل ومش ممل خالص.",
+      en: "First time I finished a full month without quitting. The coach is on it constantly and the food is easy, never boring.",
     },
   },
   {
     name: { ar: "عمر", en: "Omar" },
     quote: {
-      ar: "أحسن حاجة المتابعة، حاسس إن فيه حد فعلاً مهتم بنتيجتي.",
-      en: "The best part is the follow-up — someone genuinely cares about my result.",
-    },
-  },
-  {
-    name: { ar: "مريم", en: "Mariam" },
-    quote: {
-      ar: "نزلت ٧ كيلو في شهرين وأنا مبسوطة، الأكل بيشبّع وعمري ما حسيت بجوع.",
-      en: "Lost 7 kg in two months and I'm thrilled — the food is filling and I never felt hungry.",
-    },
-  },
-  {
-    name: { ar: "أحمد", en: "Ahmed" },
-    quote: {
-      ar: "البرنامج فهّمني آكل إزاي مش بس إيه، دلوقتي عارف أتصرف في أي مطعم.",
-      en: "It taught me how to eat, not just what — now I can handle any restaurant.",
-    },
-  },
-  {
-    name: { ar: "نور", en: "Nour" },
-    quote: {
-      ar: "حسيت بفرق في طاقتي من أول أسبوع، بصحى نشيطة ومبقتش تعبانة بسرعة.",
-      en: "My energy changed from the first week — I wake up active and don't tire quickly.",
+      ar: "أحلى حاجة المتابعة، حاسس إن فيه حد شايل همّ نتيجتي بجد مش مجرد برنامج وخلاص.",
+      en: "The best part is the follow-up — it feels like someone truly cares about my result, not just handing me a program.",
     },
   },
   {
     name: { ar: "محمود", en: "Mahmoud" },
     quote: {
-      ar: "الكابتن رد عليّا على الواتس في نص الليل لما اتلخبطت، خدمة مفيش زيها.",
-      en: "The coach replied on WhatsApp at midnight when I got confused — service like no other.",
-    },
-  },
-  {
-    name: { ar: "دينا", en: "Dina" },
-    quote: {
-      ar: "بعد الولادة كنت يائسة، رجّعلي ثقتي في نفسي ورجع جسمي أحسن من الأول.",
-      en: "After giving birth I was hopeless — he brought back my confidence and my body is better than before.",
-    },
-  },
-  {
-    name: { ar: "كريم", en: "Karim" },
-    quote: {
-      ar: "زودت عضل بشكل واضح، صحابي كلهم بيسألوني بتعمل إيه.",
-      en: "Gained visible muscle — all my friends keep asking what I'm doing.",
-    },
-  },
-  {
-    name: { ar: "هبة", en: "Heba" },
-    quote: {
-      ar: "الدايت مرن ومفيهوش حرمان، باكل اللي بحبه وبنزل، حاجة مكنتش مصدقاها.",
-      en: "The diet is flexible with no deprivation — I eat what I love and still lose. Couldn't believe it.",
-    },
-  },
-  {
-    name: { ar: "مصطفى", en: "Mostafa" },
-    quote: {
-      ar: "اشتركت وأنا مش متوقع حاجة، طلع أحسن قرار خدته السنة دي.",
-      en: "I subscribed expecting nothing — turned out to be the best decision I made this year.",
+      ar: "الكابتن رد عليا على الواتس نص الليل لما اتلخبطت في الأكل، بجد خدمة مفيش زيها.",
+      en: "The coach answered me on WhatsApp at midnight when I got mixed up with my meals — honestly, service like no other.",
     },
   },
 ];
