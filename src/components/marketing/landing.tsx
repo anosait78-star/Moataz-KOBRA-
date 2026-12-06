@@ -436,6 +436,7 @@ function SectionHead({ eyebrow, title, subtitle }: { eyebrow: string; title: str
 }
 
 /** Horizontally scrolling, snap-aligned photo strip that bleeds to the screen edges. */
+/** Horizontal photo rail. Auto margins on the first/last card center the row when it fits, and collapse to 0 (normal scrolling) when it overflows. */
 function PhotoRail({ images, alt, hint }: { images: string[]; alt: string; hint: string }) {
   return (
     <Reveal>
@@ -449,7 +450,7 @@ function PhotoRail({ images, alt, hint }: { images: string[]; alt: string; hint:
           <div
             key={src}
             role="listitem"
-            className="relative aspect-[3/4] w-[62vw] max-w-[280px] shrink-0 snap-start overflow-hidden rounded-3xl border border-border/60 bg-muted sm:w-[240px]"
+            className="relative aspect-[3/4] w-[62vw] max-w-[280px] shrink-0 snap-center overflow-hidden first:ms-auto last:me-auto rounded-3xl border border-border/60 bg-muted sm:w-[240px]"
           >
             <Image
               src={src}
