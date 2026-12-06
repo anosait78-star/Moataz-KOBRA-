@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Moataz KOBRA</string>
+    <string name="title_activity_main">Moataz KOBRA</string>
+    <string name="package_name">com.moatazkobra.app</string>
+    <string name="custom_url_scheme">com.moatazkobra.app</string>
+</resources>
