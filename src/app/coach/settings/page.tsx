@@ -36,7 +36,7 @@ export default function CoachSettingsPage() {
           </CardHeader>
           <CardContent className="grid gap-4 sm:grid-cols-2">
             <div className="space-y-2"><Label>{t.auth.brandName}</Label><Input defaultValue={L("معتز كوبرا", "Moataz KOBRA")} /></div>
-            <div className="space-y-2"><Label>{L("رقم واتساب", "WhatsApp number")}</Label><Input dir="ltr" placeholder="201000000000" /></div>
+            <div className="space-y-2"><Label>{L("رقم واتساب", "WhatsApp number")}</Label><Input dir="ltr" placeholder="201067245547" /></div>
           </CardContent>
         </Card>
 

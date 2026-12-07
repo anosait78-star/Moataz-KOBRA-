@@ -34,7 +34,7 @@ const SettingsSchema = new Schema<ISettings>(
     key: { type: String, default: "global", unique: true },
     platformName: { type: String, default: "Moataz KOBRA" },
     domain: { type: String, default: "" },
-    adminWhatsapp: { type: String, default: "201000000000" },
+    adminWhatsapp: { type: String, default: "201067245547" },
     supportEmail: { type: String, default: "" },
     primaryCoach: { type: Schema.Types.ObjectId, ref: "User", default: null },
     payment: {

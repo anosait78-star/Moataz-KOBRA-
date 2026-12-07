@@ -35,7 +35,7 @@ export const BRAND = {
   },
 
   /** International format, digits only. Empty until the real number is provided. */
-  whatsapp: process.env.NEXT_PUBLIC_ADMIN_WHATSAPP || "201000000000",
+  whatsapp: process.env.NEXT_PUBLIC_ADMIN_WHATSAPP || "201067245547",
 
   /** Full profile URLs. Empty entries are hidden in the UI. */
   social: {
