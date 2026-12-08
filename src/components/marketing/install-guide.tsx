@@ -1,74 +1,21 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { Download, Share, SquarePlus, Smartphone, CheckCircle2, Apple, MoreVertical } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useI18n } from "@/components/providers/i18n-provider";
 import { cn } from "@/lib/utils";
-
-/** Chrome's install prompt event (not yet in the TS DOM lib). */
-interface BeforeInstallPromptEvent extends Event {
-  prompt: () => Promise<void>;
-  userChoice: Promise<{ outcome: "accepted" | "dismissed" }>;
-}
-
-type Platform = "android" | "ios" | "other";
-
-function detectPlatform(): Platform {
-  const ua = navigator.userAgent;
-  if (/android/i.test(ua)) return "android";
-  // iPadOS reports itself as Mac; touch support tells them apart.
-  if (/iphone|ipad|ipod/i.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)) return "ios";
-  return "other";
-}
+import { usePwaInstall } from "@/lib/pwa/use-pwa-install";
 
 export function InstallGuide() {
   const { locale } = useI18n();
   const L = (ar: string, en: string) => (locale === "ar" ? ar : en);
-  const [platform, setPlatform] = useState<Platform | null>(null);
-  const [standalone, setStandalone] = useState(false);
-  const [promptEvent, setPromptEvent] = useState<BeforeInstallPromptEvent | null>(null);
-  const [installed, setInstalled] = useState(false);
+  const { platform, runningAsApp: standalone, installed, install: promptInstall } = usePwaInstall();
   const [showManual, setShowManual] = useState(false);
 
-  useEffect(() => {
-    setPlatform(detectPlatform());
-    setStandalone(
-      window.matchMedia("(display-mode: standalone)").matches ||
-        (navigator as Navigator & { standalone?: boolean }).standalone === true,
-    );
-  }, []);
-
-  // Chrome / Edge on Android fire this when the site is installable; we keep it to show the native prompt on tap.
-  useEffect(() => {
-    // Installability needs an active service worker; the site's sw.js otherwise only registers for push.
-    if ("serviceWorker" in navigator) navigator.serviceWorker.register("/sw.js").catch(() => {});
-    const onPrompt = (e: Event) => {
-      e.preventDefault();
-      setPromptEvent(e as BeforeInstallPromptEvent);
-    };
-    const onInstalled = () => {
-      setInstalled(true);
-      setPromptEvent(null);
-    };
-    window.addEventListener("beforeinstallprompt", onPrompt);
-    window.addEventListener("appinstalled", onInstalled);
-    return () => {
-      window.removeEventListener("beforeinstallprompt", onPrompt);
-      window.removeEventListener("appinstalled", onInstalled);
-    };
-  }, []);
-
   async function install() {
-    if (!promptEvent) {
-      setShowManual(true);
-      return;
-    }
-    await promptEvent.prompt();
-    const { outcome } = await promptEvent.userChoice;
-    setPromptEvent(null); // a prompt event can only be used once
-    if (outcome === "accepted") setInstalled(true);
-    else setShowManual(true);
+    const outcome = await promptInstall();
+    if (outcome !== "accepted") setShowManual(true);
   }
 
   const showAndroid = platform !== "ios";
@@ -114,7 +61,7 @@ export function InstallGuide() {
                   {L("تم تثبيت التطبيق — هتلاقي أيقونته على الشاشة الرئيسية.", "Installed — find the icon on your home screen.")}
                 </div>
               ) : (
-                <Button size="lg" className="mt-6 w-full" onClick={install} disabled={!promptEvent && platform === null}>
+                <Button size="lg" className="mt-6 w-full" onClick={install} disabled={platform === null}>
                   <Download className="h-5 w-5" />
                   {L("تثبيت التطبيق", "Install the app")}
                 </Button>

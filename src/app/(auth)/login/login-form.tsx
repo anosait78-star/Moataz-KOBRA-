@@ -11,6 +11,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { useI18n } from "@/components/providers/i18n-provider";
+import { InstallAppButton } from "@/components/brand/install-app-button";
 import { loginSchema, type LoginInput } from "@/lib/validations/auth";
 import { homePathForRole } from "@/lib/permissions";
 
@@ -107,6 +108,8 @@ export function LoginForm() {
             {t.auth.loginButton}
           </Button>
         </form>
+
+        <InstallAppButton className="mt-3 w-full" />
 
         <p className="mt-8 text-center text-sm text-muted-foreground">
           {t.auth.noAccount}{" "}
