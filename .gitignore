@@ -68,3 +68,6 @@ yarn-error.log*
 # local Claude skills / settings (only launch.json is shared)
 /.claude/*
 !/.claude/launch.json
+
+# drop-in folder for new client photos (processed into public/brand)
+/تحولات العملاء/

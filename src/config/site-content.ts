@@ -239,6 +239,6 @@ export const GALLERY = {
   /** Gym shots of the trainer (600×900 portrait). */
   coach: range(6).map((i) => `/brand/coach/coach-${i}.webp`),
   /** Client before/after results (600×800). */
-  transformations: range(4).map((i) => `/brand/transformations/t-${i}.webp`),
+  transformations: range(6).map((i) => `/brand/transformations/t-${i}.webp`),
   swimmers: [] as string[],
 };

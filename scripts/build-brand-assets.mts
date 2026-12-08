@@ -128,3 +128,10 @@ for (const f of ["تحولات العملاء.jpeg", "تحولات العملا�
     await report(out);
   }
 }
+
+// Single-client before/after collages (front + back): shown whole, never cropped.
+for (const f of ["transformation-3.jpg", "transformation-4.jpg"]) {
+  const out = resolve(tDir, `t-${t++}.webp`);
+  await sharp(resolve(A, f)).rotate().resize(600, 800, { fit: "contain", background: BLACK }).webp({ quality: 85 }).toFile(out);
+  await report(out);
+}
