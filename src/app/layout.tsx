@@ -60,6 +60,8 @@ export const metadata: Metadata = {
     apple: "/apple-icon.png",
   },
   manifest: "/site.webmanifest",
+  // iPhone "Add to Home Screen": open full-screen like a native app.
+  appleWebApp: { capable: true, title: BRAND.name, statusBarStyle: "black" },
 };
 
 export const viewport: Viewport = {

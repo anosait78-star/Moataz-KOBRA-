@@ -24,11 +24,12 @@ export function SiteHeader() {
   }, []);
 
   const navLinks = [
-    { href: "#services", label: L("الخدمات", "Services") },
-    { href: "#about", label: L("الكابتن", "Coach") },
-    { href: "#results", label: L("النتائج", "Results") },
-    { href: "#pricing", label: L("الباقات", "Pricing") },
-    { href: "#faq", label: L("الأسئلة", "FAQ") },
+    { href: "/#services", label: L("الخدمات", "Services") },
+    { href: "/#about", label: L("الكابتن", "Coach") },
+    { href: "/#results", label: L("النتائج", "Results") },
+    { href: "/#pricing", label: L("الباقات", "Pricing") },
+    { href: "/#faq", label: L("الأسئلة", "FAQ") },
+    { href: "/install", label: L("تثبيت التطبيق", "Install app") },
   ];
 
   return (

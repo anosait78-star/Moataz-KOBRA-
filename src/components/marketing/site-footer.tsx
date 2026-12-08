@@ -24,9 +24,10 @@ export function SiteFooter() {
         <nav className="space-y-3 text-sm" aria-label={L("روابط", "Links")}>
           <h2 className="font-semibold">{L("روابط سريعة", "Quick links")}</h2>
           <ul className="space-y-2 text-muted-foreground">
-            <li><a href="#services" className="hover:text-foreground">{L("الخدمات", "Services")}</a></li>
-            <li><a href="#pricing" className="hover:text-foreground">{L("الباقات", "Pricing")}</a></li>
-            <li><a href="#faq" className="hover:text-foreground">{L("الأسئلة الشائعة", "FAQ")}</a></li>
+            <li><a href="/#services" className="hover:text-foreground">{L("الخدمات", "Services")}</a></li>
+            <li><a href="/#pricing" className="hover:text-foreground">{L("الباقات", "Pricing")}</a></li>
+            <li><a href="/#faq" className="hover:text-foreground">{L("الأسئلة الشائعة", "FAQ")}</a></li>
+            <li><Link href="/install" className="hover:text-foreground">{L("تثبيت التطبيق", "Install app")}</Link></li>
             <li><Link href="/login" className="hover:text-foreground">{t.nav.login}</Link></li>
             <li><Link href="/register" className="hover:text-foreground">{L("اشترك الآن", "Subscribe")}</Link></li>
           </ul>
