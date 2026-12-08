@@ -18,8 +18,8 @@ export function InstallGuide() {
     if (outcome !== "accepted") setShowManual(true);
   }
 
-  const showAndroid = platform !== "ios";
-  const showIos = platform !== "android";
+  // Both guides always show, stacked; the visitor's own device comes first.
+  const iosFirst = platform === "ios";
 
   return (
     <section className="py-14 md:py-20">
@@ -45,8 +45,7 @@ export function InstallGuide() {
           </div>
         )}
 
-        <div className={cn("mt-10 grid gap-6", showAndroid && showIos && "md:grid-cols-2")}>
-          {showAndroid && (
+        <div className="mt-10 flex flex-col gap-6">
             <article className="rounded-3xl border border-border/60 bg-card p-6 shadow-soft md:p-8">
               <div className="flex items-center gap-3">
                 <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-primary/15 text-primary">
@@ -90,10 +89,8 @@ export function InstallGuide() {
                 </div>
               )}
             </article>
-          )}
 
-          {showIos && (
-            <article className="rounded-3xl border border-border/60 bg-card p-6 shadow-soft md:p-8">
+            <article className={cn("rounded-3xl border border-border/60 bg-card p-6 shadow-soft md:p-8", iosFirst && "order-first")}>
               <div className="flex items-center gap-3">
                 <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-primary/15 text-primary">
                   <Apple className="h-6 w-6" />
@@ -126,7 +123,6 @@ export function InstallGuide() {
                 <Step n={5}>{L("هتلاقي أيقونة معتز كوبرا على الشاشة — افتحها وسجّل دخولك.", "Find the Moataz KOBRA icon on your home screen, open it and sign in.")}</Step>
               </ol>
             </article>
-          )}
         </div>
       </div>
     </section>

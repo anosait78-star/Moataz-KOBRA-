@@ -10,6 +10,7 @@ import { getRecentLogs } from "@/lib/services/workout-logs";
 import { getClientAccessState } from "@/lib/services/subscription";
 import { mealDisplayName } from "@/lib/i18n/labels";
 import { ClientHome } from "./client-home";
+import { getSocialLinks } from "@/lib/services/social-links";
 
 export const dynamic = "force-dynamic";
 
@@ -18,13 +19,14 @@ export default async function ClientHomePage() {
   const id = session.user.id;
   const locale = await getLocale();
 
-  const [profile, program, plan, history, logs, access] = await Promise.all([
+  const [profile, program, plan, history, logs, access, social] = await Promise.all([
     getOwnProfile(id),
     getOwnActiveProgram(id),
     getOwnActivePlan(id),
     getProgressHistory(id),
     getRecentLogs(id, 60),
     getClientAccessState(id),
+    getSocialLinks(),
   ]);
 
   const cp = (profile?.clientProfile ?? {}) as Record<string, number | undefined>;
@@ -91,6 +93,7 @@ export default async function ClientHomePage() {
         weightSeries,
       }}
       access={access}
+      social={social}
     />
   );
 }

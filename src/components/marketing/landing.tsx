@@ -33,11 +33,13 @@ import {
   TESTIMONIALS,
 } from "@/config/site-content";
 import { cn, formatNumber } from "@/lib/utils";
+import { SocialIcons } from "@/components/brand/social-icons";
+import type { SocialLinks } from "@/lib/social";
 import type { PackageDTO } from "@/lib/services/coaching-packages";
 
 const SERVICE_ICONS = [PlayCircle, Salad, MessagesSquare];
 
-export function Landing({ packages }: { packages: PackageDTO[] }) {
+export function Landing({ packages, social }: { packages: PackageDTO[]; social?: SocialLinks }) {
   const { locale, dir } = useI18n();
   const L = (ar: string, en: string) => (locale === "ar" ? ar : en);
   const tr = (v: { ar: string; en: string }) => v[locale] || v.ar;
@@ -209,6 +211,11 @@ export function Landing({ packages }: { packages: PackageDTO[] }) {
                 </Reveal>
               ))}
             </ul>
+            {social && (
+              <Reveal delay={0.15}>
+                <SocialIcons links={social} className="mt-8" />
+              </Reveal>
+            )}
             <Reveal delay={0.2}>
               <div className="mt-10 grid grid-cols-3 gap-3">
                 {STATS.map((s) => (

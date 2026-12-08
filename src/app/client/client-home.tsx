@@ -21,6 +21,8 @@ import { useI18n } from "@/components/providers/i18n-provider";
 import { FrozenBanner, SubscriptionCountdownBanner } from "@/components/client/access-banners";
 import type { ClientAccessState } from "@/lib/services/subscription";
 import { cn } from "@/lib/utils";
+import { SocialIcons } from "@/components/brand/social-icons";
+import type { SocialLinks } from "@/lib/social";
 
 interface HomeData {
   currentWeight: number | null;
@@ -35,7 +37,7 @@ interface HomeData {
   weightSeries: { label: string; value: number }[];
 }
 
-export function ClientHome({ data, access }: { data: HomeData; access: ClientAccessState }) {
+export function ClientHome({ data, access, social }: { data: HomeData; access: ClientAccessState; social?: SocialLinks }) {
   const { t, locale } = useI18n();
   const L = (ar: string, en: string) => (locale === "ar" ? ar : en);
   const Chevron = locale === "ar" ? ChevronLeft : ChevronRight;
@@ -243,6 +245,14 @@ export function ClientHome({ data, access }: { data: HomeData; access: ClientAcc
         <Shortcut href="/client/checkin" icon={ClipboardCheck} label={t.dashboard.clientNav.checkin} chevron={Chevron} />
         <Shortcut href="/client/profile" icon={User} label={t.dashboard.clientNav.profile} chevron={Chevron} />
       </div>
+
+      {/* Coach's social pages (hidden when none are set) */}
+      {social && Object.values(social).some(Boolean) && (
+        <Card className="flex flex-col items-center gap-3 p-5 text-center">
+          <p className="text-sm font-medium">{L("تابع الكابتن على السوشيال ميديا", "Follow the coach on social media")}</p>
+          <SocialIcons links={social} className="justify-center" />
+        </Card>
+      )}
     </div>
   );
 }

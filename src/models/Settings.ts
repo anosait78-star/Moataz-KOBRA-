@@ -24,6 +24,7 @@ export interface ISettings {
     instagram?: string;
     twitter?: string;
     youtube?: string;
+    tiktok?: string;
   };
   createdAt: Date;
   updatedAt: Date;
@@ -46,6 +47,7 @@ const SettingsSchema = new Schema<ISettings>(
       instagram: { type: String, default: "" },
       twitter: { type: String, default: "" },
       youtube: { type: String, default: "" },
+      tiktok: { type: String, default: "" },
     },
   },
   { timestamps: true },

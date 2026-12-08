@@ -6,12 +6,13 @@ import { Logo } from "@/components/brand/logo";
 import { useI18n } from "@/components/providers/i18n-provider";
 import { BRAND } from "@/config/brand";
 import { CONTACT } from "@/config/site-content";
+import { SocialIcons } from "@/components/brand/social-icons";
+import type { SocialLinks } from "@/lib/social";
 
-export function SiteFooter() {
+export function SiteFooter({ social }: { social?: SocialLinks }) {
   const { t, locale } = useI18n();
   const L = (ar: string, en: string) => (locale === "ar" ? ar : en);
   const wa = `https://wa.me/${CONTACT.whatsapp}?text=${encodeURIComponent(CONTACT.whatsappGreeting[locale])}`;
-  const social = Object.entries(BRAND.social).filter(([, url]) => url);
 
   return (
     <footer className="border-t border-border/70 bg-card/40">
@@ -19,6 +20,7 @@ export function SiteFooter() {
         <div className="space-y-4">
           <Logo size="lg" />
           <p className="max-w-sm text-sm leading-relaxed text-muted-foreground">{BRAND.description[locale]}</p>
+          {social && <SocialIcons links={social} />}
         </div>
 
         <nav className="space-y-3 text-sm" aria-label={L("روابط", "Links")}>
@@ -48,13 +50,6 @@ export function SiteFooter() {
                 <span dir="ltr">{CONTACT.phone}</span>
               </a>
             </li>
-            {social.map(([name, url]) => (
-              <li key={name}>
-                <a href={url} target="_blank" rel="noopener noreferrer" className="capitalize hover:text-foreground">
-                  {name}
-                </a>
-              </li>
-            ))}
           </ul>
         </div>
       </div>

@@ -7,6 +7,7 @@ import { Landing } from "@/components/marketing/landing";
 import { getPrimaryCoachId } from "@/lib/services/coach-account";
 import { ensureDefaultPackages, listPackages, type PackageDTO } from "@/lib/services/coaching-packages";
 import { PACKAGES } from "@/config/site-content";
+import { getSocialLinks } from "@/lib/services/social-links";
 
 /** Static fallback used until a primary coach exists (or if the database is unreachable). */
 function fallbackPackages(): PackageDTO[] {
@@ -44,15 +45,15 @@ export default async function HomePage() {
   const session = await auth();
   if (session?.user) redirect(homePathForRole(session.user.role));
 
-  const packages = await loadPackages();
+  const [packages, social] = await Promise.all([loadPackages(), getSocialLinks()]);
 
   return (
     <div className="flex min-h-screen flex-col">
       <SiteHeader />
       <div className="flex-1">
-        <Landing packages={packages} />
+        <Landing packages={packages} social={social} />
       </div>
-      <SiteFooter />
+      <SiteFooter social={social} />
     </div>
   );
 }
