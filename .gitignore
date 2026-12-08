@@ -71,3 +71,4 @@ yarn-error.log*
 
 # drop-in folder for new client photos (processed into public/brand)
 /تحولات العملاء/
+*.apk
