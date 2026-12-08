@@ -6,7 +6,7 @@ import { BRAND } from "@/config/brand";
 
 export const metadata: Metadata = {
   title: `تثبيت التطبيق — ${BRAND.nameAr}`,
-  description: "حمّل تطبيق معتز كوبرا على أندرويد، أو ثبّته على الآيفون من Safari.",
+  description: "ثبّت تطبيق معتز كوبرا على أندرويد من Chrome، أو على الآيفون من Safari.",
 };
 
 export default function InstallPage() {

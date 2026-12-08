@@ -1,13 +1,16 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Download, Share, SquarePlus, Smartphone, CheckCircle2, ShieldCheck, Apple } from "lucide-react";
+import { Download, Share, SquarePlus, Smartphone, CheckCircle2, Apple, MoreVertical } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useI18n } from "@/components/providers/i18n-provider";
 import { cn } from "@/lib/utils";
 
-/** Signed release APK served from public/download/. Bump the file name with each new version. */
-export const APK_URL = "/download/moataz-kobra.apk";
+/** Chrome's install prompt event (not yet in the TS DOM lib). */
+interface BeforeInstallPromptEvent extends Event {
+  prompt: () => Promise<void>;
+  userChoice: Promise<{ outcome: "accepted" | "dismissed" }>;
+}
 
 type Platform = "android" | "ios" | "other";
 
@@ -24,6 +27,9 @@ export function InstallGuide() {
   const L = (ar: string, en: string) => (locale === "ar" ? ar : en);
   const [platform, setPlatform] = useState<Platform | null>(null);
   const [standalone, setStandalone] = useState(false);
+  const [promptEvent, setPromptEvent] = useState<BeforeInstallPromptEvent | null>(null);
+  const [installed, setInstalled] = useState(false);
+  const [showManual, setShowManual] = useState(false);
 
   useEffect(() => {
     setPlatform(detectPlatform());
@@ -32,6 +38,38 @@ export function InstallGuide() {
         (navigator as Navigator & { standalone?: boolean }).standalone === true,
     );
   }, []);
+
+  // Chrome / Edge on Android fire this when the site is installable; we keep it to show the native prompt on tap.
+  useEffect(() => {
+    // Installability needs an active service worker; the site's sw.js otherwise only registers for push.
+    if ("serviceWorker" in navigator) navigator.serviceWorker.register("/sw.js").catch(() => {});
+    const onPrompt = (e: Event) => {
+      e.preventDefault();
+      setPromptEvent(e as BeforeInstallPromptEvent);
+    };
+    const onInstalled = () => {
+      setInstalled(true);
+      setPromptEvent(null);
+    };
+    window.addEventListener("beforeinstallprompt", onPrompt);
+    window.addEventListener("appinstalled", onInstalled);
+    return () => {
+      window.removeEventListener("beforeinstallprompt", onPrompt);
+      window.removeEventListener("appinstalled", onInstalled);
+    };
+  }, []);
+
+  async function install() {
+    if (!promptEvent) {
+      setShowManual(true);
+      return;
+    }
+    await promptEvent.prompt();
+    const { outcome } = await promptEvent.userChoice;
+    setPromptEvent(null); // a prompt event can only be used once
+    if (outcome === "accepted") setInstalled(true);
+    else setShowManual(true);
+  }
 
   const showAndroid = platform !== "ios";
   const showIos = platform !== "android";
@@ -70,32 +108,40 @@ export function InstallGuide() {
                 <h2 className="text-xl font-semibold">{L("أندرويد", "Android")}</h2>
               </div>
 
-              <Button asChild size="lg" className="mt-6 w-full">
-                <a href={APK_URL} download>
+              {installed ? (
+                <div className="mt-6 flex items-center gap-3 rounded-2xl border border-primary/40 bg-primary/10 p-4 text-sm">
+                  <CheckCircle2 className="h-5 w-5 shrink-0 text-primary" />
+                  {L("تم تثبيت التطبيق — هتلاقي أيقونته على الشاشة الرئيسية.", "Installed — find the icon on your home screen.")}
+                </div>
+              ) : (
+                <Button size="lg" className="mt-6 w-full" onClick={install} disabled={!promptEvent && platform === null}>
                   <Download className="h-5 w-5" />
-                  {L("تحميل التطبيق (APK)", "Download the app (APK)")}
-                </a>
-              </Button>
-              <p className="mt-2 text-center text-xs text-muted-foreground">{L("حوالي ٨ ميجا", "About 8 MB")}</p>
+                  {L("تثبيت التطبيق", "Install the app")}
+                </Button>
+              )}
 
-              <ol className="mt-6 space-y-3 text-sm leading-relaxed">
-                <Step n={1}>{L("دوس على زرار التحميل وانتظر لحد ما الملف ينزل.", "Tap the download button and wait for the file.")}</Step>
-                <Step n={2}>{L("افتح الملف من الإشعارات أو من فولدر التنزيلات.", "Open the file from notifications or Downloads.")}</Step>
-                <Step n={3}>
-                  {L(
-                    "لو ظهرلك تنبيه، اختار «الإعدادات» وفعّل «السماح من هذا المصدر»، وارجع دوس «تثبيت».",
-                    "If prompted, open Settings, enable “Allow from this source”, then tap Install.",
-                  )}
-                </Step>
-                <Step n={4}>{L("افتح التطبيق وسجّل دخولك.", "Open the app and sign in.")}</Step>
-              </ol>
-              <p className="mt-5 flex items-start gap-2 text-xs text-muted-foreground">
-                <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0" />
-                {L(
-                  "التطبيق موقّع ورسمي من الكابتن معتز كوبرا. التنبيه ده عادي لأي تطبيق بيتنزّل من برّه جوجل بلاي.",
-                  "The app is officially signed by Coach Moataz KOBRA. This warning is normal for apps installed outside Google Play.",
-                )}
-              </p>
+              {showManual && !installed && (
+                <div className="mt-6">
+                  <p className="text-sm font-medium">
+                    {L("لو زرار التثبيت ماظهرش أو مااشتغلش، ثبّته يدوي:", "If the button doesn't work, install it manually:")}
+                  </p>
+                  <ol className="mt-4 space-y-3 text-sm leading-relaxed">
+                    <Step n={1}>
+                      {L("افتح الموقع من متصفح ", "Open this site in ")}
+                      <b>Chrome</b>.
+                    </Step>
+                    <Step n={2}>
+                      {L("دوس على القايمة ", "Tap the menu ")}
+                      <MoreVertical className="inline h-4 w-4 align-text-bottom text-primary" aria-hidden />
+                      {L(" فوق.", " at the top.")}
+                    </Step>
+                    <Step n={3}>
+                      {L("اختار «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية»، وبعدين «تثبيت».", "Choose “Install app” or “Add to Home screen”, then Install.")}
+                    </Step>
+                    <Step n={4}>{L("افتح أيقونة معتز كوبرا وسجّل دخولك.", "Open the Moataz KOBRA icon and sign in.")}</Step>
+                  </ol>
+                </div>
+              )}
             </article>
           )}
 
